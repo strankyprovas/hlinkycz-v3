@@ -232,6 +232,36 @@
       }
       .notice b { color: var(--dark); }
 
+      .detail.zajem { margin-left: 10px; color: var(--gold); border-bottom-color: var(--gold); font-weight: 600; }
+      .detail.zajem:hover { color: var(--dark); }
+
+      /* ---------- poptavka ---------- */
+      #poptavka { margin: 48px auto 72px; }
+      .poptavka-box {
+        background: var(--white);
+        border: 1px solid var(--border);
+        border-top: 3px solid var(--gold);
+        padding: 36px 40px 40px;
+      }
+      .poptavka-box h2 { font-family: var(--serif); font-size: clamp(26px, 4vw, 36px); color: var(--dark); font-weight: 600; }
+      .poptavka-intro { max-width: 64ch; color: var(--muted); margin: 10px 0 24px; }
+      .p-row { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 16px; }
+      .p-field { margin-bottom: 16px; }
+      .p-field label { display: block; font-size: 12.5px; font-weight: 600; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); margin-bottom: 6px; }
+      .p-field input, .p-field select, .p-field textarea {
+        width: 100%; padding: 11px 13px; border: 1px solid var(--border); border-radius: 3px;
+        background: var(--cream); font-family: var(--sans); font-size: 15px; color: var(--text);
+      }
+      .p-field input:focus, .p-field select:focus, .p-field textarea:focus { outline: 2px solid var(--gold-light); border-color: var(--gold); }
+      .p-btn {
+        display: inline-block; background: var(--gold); color: var(--dark); border: 0; border-radius: 3px;
+        padding: 13px 34px; font-family: var(--sans); font-size: 15px; font-weight: 600; letter-spacing: .03em;
+        cursor: pointer; transition: background .2s;
+      }
+      .p-btn:hover { background: var(--gold-light); }
+      .p-ok { margin-top: 14px; color: var(--volny); font-weight: 600; }
+      .p-err { margin-top: 14px; color: #a33; font-weight: 600; }
+
       footer {
         background: var(--dark);
         color: var(--cream);
@@ -268,9 +298,9 @@
           <p class="crumbs"><a href="../">Úvod</a> &nbsp;/&nbsp; Byty a prostory</p>
           <h1>Byty a prostory</h1>
           <p>
-            Kompletní přehled jednotek ve všech třech domech. Vyberte velikost, termín nastěhování
-            nebo si nechte zobrazit jen to, co je právě volné — a z každého řádku se
-            prokliknete na kartu jednotky s půdorysem.
+            Kompletní přehled jednotek ve všech třech domech. Vyberte velikost nebo dům,
+            z každého řádku se prokliknete na kartu jednotky s půdorysem — a pokud vás
+            některá zaujme, nechte nám kontakt. Ozveme se vám mezi prvními.
           </p>
 
           <div class="groups" id="groups" role="group" aria-label="Rychlý výběr podle dispozice"></div>
@@ -317,7 +347,6 @@
                 <th scope="col">Patro</th>
                 <th scope="col">Dispozice</th>
                 <th scope="col">Plocha</th>
-                <th scope="col">Cena / měsíc</th>
                 <th scope="col">Nastěhování</th>
                 <th scope="col">Vystěhování</th>
                 <th scope="col">Stav</th>
@@ -332,6 +361,63 @@
         </div>
 
         <p class="notice" id="notice"></p>
+      </section>
+
+      <section class="wrap" id="poptavka">
+        <div class="poptavka-box">
+          <h2>Mám zájem o jednotku</h2>
+          <p class="poptavka-intro">
+            Ceny nájmů zveřejníme před zahájením pronajímání. Nechte nám kontakt
+            a napište, o jakou dispozici (nebo konkrétní jednotku) máte zájem —
+            ozveme se vám mezi prvními.
+          </p>
+          <form id="poptavka-form" action="https://formsubmit.co/info@hlinky.cz" method="POST">
+            <input type="hidden" name="_subject" value="Poptávka z přehledu jednotek – hlinky.cz" />
+            <input type="hidden" name="zdroj" value="byty/prehled" />
+            <div class="p-row">
+              <div class="p-field">
+                <label for="p-name">Jméno</label>
+                <input type="text" id="p-name" name="name" placeholder="Jan Novák" />
+              </div>
+              <div class="p-field">
+                <label for="p-email">E-mail *</label>
+                <input type="email" id="p-email" name="email" placeholder="jan@email.cz" required />
+              </div>
+              <div class="p-field">
+                <label for="p-tel">Telefon</label>
+                <input type="tel" id="p-tel" name="telefon" placeholder="+420" />
+              </div>
+            </div>
+            <div class="p-row">
+              <div class="p-field">
+                <label for="p-disp">Mám zájem o</label>
+                <select id="p-disp" name="dispozice">
+                  <option value="">Zatím nevím / více informací</option>
+                  <option>1+kk</option>
+                  <option>1+1</option>
+                  <option>2+kk</option>
+                  <option>2+1</option>
+                  <option>obchodní prostor</option>
+                </select>
+              </div>
+              <div class="p-field">
+                <label for="p-unit">Konkrétní jednotka (nepovinné)</label>
+                <input type="text" id="p-unit" name="jednotka" placeholder="např. 3I, Hlinky 80" />
+              </div>
+            </div>
+            <div class="p-field">
+              <label for="p-msg">Zpráva</label>
+              <textarea id="p-msg" name="message" rows="4" placeholder="Rád/a bych dostal/a informace o cenách a dostupnosti…"></textarea>
+            </div>
+            <button type="submit" class="p-btn">Odeslat poptávku</button>
+            <p class="p-ok" id="poptavka-ok" hidden>
+              Děkujeme! Poptávku jsme přijali a ozveme se vám, jakmile budeme znát ceny a dostupnost.
+            </p>
+            <p class="p-err" id="poptavka-err" hidden>
+              Odeslání se nezdařilo. Zkuste to prosím znovu nebo nám napište na info@hlinky.cz.
+            </p>
+          </form>
+        </div>
       </section>
     </main>
 
@@ -355,15 +441,6 @@
         if (!iso) return "—";
         const [r, m] = iso.split("-");
         return `${MESICE[Number(m) - 1]} ${r}`;
-      }
-
-      function formatCena(j) {
-        if (!j.cena) return "na vyžádání";
-        const castka = j.cena.toLocaleString("cs-CZ") + " Kč";
-        const pozn = j.cenovy_rezim === "komerce"
-          ? "nájem bez DPH a energií"
-          : "vč. energií a DPH";
-        return `${castka}<span class="cenapozn">${pozn}</span>`;
       }
 
       function naplnSelect(el, hodnoty, popis = (v) => v) {
@@ -447,7 +524,6 @@
               `<td class="num">${j.patro}. NP</td>` +
               `<td>${j.dispozice}</td>` +
               `<td class="num">${j.plocha.toLocaleString("cs-CZ")} m²</td>` +
-              `<td class="num">${formatCena(j)}</td>` +
               `<td class="num">${formatMesic(j.nastehovani)}</td>` +
               `<td class="num">${j.vystehovani ? formatMesic(j.vystehovani) : "—"}</td>` +
               `<td><span class="stav ${tridaStavu}">${popisStavu}</span></td>` +
@@ -455,7 +531,8 @@
               (j.karta
                 ? `<a class="detail" href="${j.karta}">${j.karta.includes("vzor") ? "Vzorová karta" : "Karta jednotky"}</a>`
                 : `<span class="bezkarty">—</span>`) +
-              (j.pdf ? ` <a class="detail pdf" href="${j.pdf}" download>PDF</a>` : "") + `</td>`;
+              (j.pdf ? ` <a class="detail pdf" href="${j.pdf}" download>PDF</a>` : "") +
+              ` <a class="detail zajem" href="#poptavka" data-oznaceni="${j.oznaceni}" data-dum="${j.dum}" data-dispozice="${j.dispozice}">Mám zájem</a>` + `</td>`;
             tbody.appendChild(tr);
           });
 
@@ -502,18 +579,41 @@
           });
 
           $("notice").innerHTML =
-            `<b>Pracovní verze.</b> Čísla jednotek a rozdělení pater odpovídají podkladům ` +
-            `Novira Estate. Dispozice, plochy, ceny a dostupnost jsou zatím ukázkové — ` +
-            `jakmile je doplníte do sdílené tabulky, přehled se aktualizuje sám. ` +
-            `Naposledy načteno: ${data.aktualizovano}.`;
+            `Čísla jednotek, dispozice, plochy a rozdělení pater odpovídají projektové ` +
+            `dokumentaci Novira Estate. Ceny nájmů a dostupnost jednotlivých jednotek ` +
+            `zveřejníme před zahájením pronajímání — zájemcům, kteří nám nechají kontakt, ` +
+            `je pošleme mezi prvními.`;
 
           vykresliSkupiny();
           prekresli();
+
+          document.getElementById("rows").addEventListener("click", (e) => {
+            const a = e.target.closest("a.zajem");
+            if (!a) return;
+            $("p-disp").value = a.dataset.dispozice;
+            $("p-unit").value = `${a.dataset.oznaceni}, ${a.dataset.dum}`;
+            if (typeof gtag === "function") gtag("event", "poptavka_klik", { jednotka: a.dataset.oznaceni, dispozice: a.dataset.dispozice });
+          });
         })
         .catch(() => {
           $("empty").hidden = false;
           $("empty").textContent = "Přehled jednotek se nepodařilo načíst. Zkuste stránku obnovit.";
         });
+
+      document.getElementById("poptavka-form").addEventListener("submit", (e) => {
+        e.preventDefault();
+        const form = e.target;
+        $("poptavka-ok").hidden = true;
+        $("poptavka-err").hidden = true;
+        fetch(form.action, { method: "POST", body: new FormData(form), headers: { "Accept": "application/json" } })
+          .then((r) => {
+            if (!r.ok) throw new Error();
+            if (typeof gtag === "function") gtag("event", "poptavka_odeslana", { dispozice: $("p-disp").value || "neurceno", jednotka: $("p-unit").value || "" });
+            form.reset();
+            $("poptavka-ok").hidden = false;
+          })
+          .catch(() => { $("poptavka-err").hidden = false; });
+      });
     </script>
   </body>
 </html>
