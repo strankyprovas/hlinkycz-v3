@@ -36,6 +36,29 @@ def karta_pro(dispozice, oznaceni="", dum=""):
         return "2kk-vzor.html"
     return ""   # 1+1 a 2+1 vzorovou kartu nemají
 
+# Půdorysy (rendery od grafičky, images/pudorysy/). Varianty běžných 1+kk v Hlinkách 80
+# jsou určené z výkresu 2. NP (podklady/H80_vykres_2NP_1.4.pdf): A = jako byt 2G, B = jako 2H.
+_VAR_A, _VAR_B = set("ADEGIKM"), set("BCFHJL")
+
+
+def pudorys_pro(dum, oznaceni, dispozice, patro):
+    import re
+    if dum == "Hlinky 80":
+        if patro == 7 and re.fullmatch(r"7[A-G]", oznaceni):
+            return f"h80-{oznaceni.lower()}.jpg"
+        if 2 <= patro <= 6 and dispozice == "1+kk" and len(oznaceni) == 2:
+            return ("h80-1kk-a.jpg" if oznaceni[1] in _VAR_A
+                    else "h80-1kk-b.jpg" if oznaceni[1] in _VAR_B else "")
+        if oznaceni == "6C":
+            return "h80-2kk-a.jpg"
+    if dum == "Hlinky 74":
+        m = re.fullmatch(r"[2-7]([AB][12])", oznaceni)
+        if m:
+            return f"h74-{m.group(1).lower()}.jpg"
+        if oznaceni in ("8A1", "8B1"):
+            return f"h74-{oznaceni.lower()}.jpg"
+    return ""
+
 
 def cislo(hodnota, desetinne=False):
     hodnota = (hodnota or "").strip().replace(" ", "").replace("\xa0", "").replace(",", ".")
@@ -82,6 +105,13 @@ def main(cesta):
                                (r.get("dum") or "").strip()),
             "cenovy_rezim": rezim,
         })
+        j = jednotky[-1]
+        j["pudorys"] = pudorys_pro(j["dum"], j["oznaceni"], dispozice, j["patro"])
+        if j["pudorys"]:
+            j["karta"] = (("karta-2kk.html" if dispozice == "2+kk" else "karta-1kk.html")
+                          + f"?j={j['dum'][-2:]}-{j['oznaceni']}")
+        else:
+            del j["pudorys"]
 
     import datetime
     data = {

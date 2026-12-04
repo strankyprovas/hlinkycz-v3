@@ -529,7 +529,7 @@
               `<td><span class="stav ${tridaStavu}">${popisStavu}</span></td>` +
               `<td>` +
               (j.karta
-                ? `<a class="detail" href="${j.karta}">${j.karta.includes("vzor") ? "Vzorová karta" : "Karta jednotky"}</a>`
+                ? `<a class="detail" href="${j.karta}">${j.karta.includes("vzor") ? "Vzorová karta" : (j.pudorys ? "Karta a půdorys" : "Karta jednotky")}</a>`
                 : `<span class="bezkarty">—</span>`) +
               (j.pdf ? ` <a class="detail pdf" href="${j.pdf}" download>PDF</a>` : "") +
               ` <a class="detail zajem" href="#poptavka" data-oznaceni="${j.oznaceni}" data-dum="${j.dum}" data-dispozice="${j.dispozice}">Mám zájem</a>` + `</td>`;
