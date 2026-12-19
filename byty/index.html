@@ -298,7 +298,7 @@
           <p class="crumbs"><a href="../">Úvod</a> &nbsp;/&nbsp; Byty a prostory</p>
           <h1>Byty a prostory</h1>
           <p>
-            Kompletní přehled jednotek ve všech třech domech. Vyberte velikost nebo dům,
+            Kompletní přehled jednotek v obou budovách, Hlinky 74 a Hlinky 80. Vyberte velikost nebo budovu,
             z každého řádku se prokliknete na kartu jednotky s půdorysem — a pokud vás
             některá zaujme, nechte nám kontakt. Ozveme se vám mezi prvními.
           </p>
@@ -311,8 +311,8 @@
               <select id="f-disp"><option value="">Všechny velikosti</option></select>
             </div>
             <div class="field">
-              <label for="f-dum">Dům</label>
-              <select id="f-dum"><option value="">Všechny domy</option></select>
+              <label for="f-dum">Budova</label>
+              <select id="f-dum"><option value="">Obě budovy</option></select>
             </div>
             <div class="field">
               <label for="f-nast">Nastěhování od</label>
@@ -343,7 +343,7 @@
             <thead>
               <tr>
                 <th scope="col">Jednotka</th>
-                <th scope="col">Dům</th>
+                <th scope="col">Budova</th>
                 <th scope="col">Patro</th>
                 <th scope="col">Dispozice</th>
                 <th scope="col">Plocha</th>
@@ -384,8 +384,8 @@
                 <input type="email" id="p-email" name="email" placeholder="jan@email.cz" required />
               </div>
               <div class="p-field">
-                <label for="p-tel">Telefon</label>
-                <input type="tel" id="p-tel" name="telefon" placeholder="+420" />
+                <label for="p-tel">Telefon *</label>
+                <input type="tel" id="p-tel" name="telefon" placeholder="+420" autocomplete="tel" required />
               </div>
             </div>
             <div class="p-row">
@@ -394,9 +394,7 @@
                 <select id="p-disp" name="dispozice">
                   <option value="">Zatím nevím / více informací</option>
                   <option>1+kk</option>
-                  <option>1+1</option>
                   <option>2+kk</option>
-                  <option>2+1</option>
                   <option>obchodní prostor</option>
                 </select>
               </div>
@@ -424,7 +422,7 @@
     <footer>
       <div class="wrap">
         Rezidence Hlinky · Novira Estate SE ·
-        <a href="../#contact">Kontakt na prodej</a>
+        <a href="../#contact">Kontakt pro pronájem</a>
       </div>
     </footer>
 
@@ -486,7 +484,7 @@
             (bezStavu === vse.length
               // dostupnost zatím neznáme u ničeho -> hlásit jen počet
               ? `<span class="n"><b>${vse.length}</b>${tvarJednotka(vse.length)}</span>` +
-                `<span class="sub">dostupnost se doplňuje</span>`
+                `<span class="sub">připravujeme</span>`
               : `<span class="n"><b>${volne}</b>${tvarVolna(volne)}</span>` +
                 `<span class="sub">${bezStavu
                     ? `z ${vse.length - bezStavu} ověřených · u ${bezStavu} se doplňuje`
@@ -517,7 +515,7 @@
           .forEach((j) => {
             const tr = document.createElement("tr");
             const tridaStavu = { "volný": "volny", "rezervovaný": "rezervovany", "obsazený": "obsazeny" }[j.stav] || "neznamy";
-            const popisStavu = j.stav || "zatím neuvedeno";
+            const popisStavu = j.stav || "připravujeme";
             tr.innerHTML =
               `<td class="unit">${j.oznaceni}${j.poznamka ? ` <span style="font-weight:400;color:var(--muted)">· ${j.poznamka}</span>` : ""}</td>` +
               `<td>${j.dum}</td>` +
@@ -541,7 +539,7 @@
         const bezStavu = vybrane.filter((j) => !j.stav).length;
         let popis = `Zobrazeno <b>${vybrane.length}</b> jednotek`;
         if (bezStavu < vybrane.length) popis += `, z toho <b>${volnych}</b> volných`;
-        if (bezStavu) popis += ` · u <b>${bezStavu}</b> se dostupnost doplňuje`;
+        if (bezStavu === vybrane.length && bezStavu) popis += ` · všechny ve stavu připravujeme`; else if (bezStavu) popis += ` · u <b>${bezStavu}</b> připravujeme`;
         $("count").innerHTML = popis;
 
         document.querySelectorAll(".group").forEach((btn) => {
